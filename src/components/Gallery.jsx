@@ -1,44 +1,14 @@
 import { useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ScrambleText from './ScrambleText';
 import WebGLImage from './WebGLImage';
 import { ArrowUpRight } from 'lucide-react';
+import { PROJECTS } from '../data/projects';
 
 gsap.registerPlugin(ScrollTrigger);
-
-// Project Data
-const PROJECTS = [
-  {
-    num: "01",
-    title: "NOIR COUTURE",
-    category: "Haute Couture // Outerwear",
-    year: "2026",
-    img: "/project_one.png"
-  },
-  {
-    num: "02",
-    title: "STRUCTURE & GRID",
-    category: "Typographic Layout // Book Study",
-    year: "2026",
-    img: "/project_two.png"
-  },
-  {
-    num: "03",
-    title: "SILK ARCHITECTURE",
-    category: "Avant-Garde // Atelier Study",
-    year: "2025",
-    img: "/about_fashion.png"
-  },
-  {
-    num: "04",
-    title: "SWISS GEOMETRY",
-    category: "Brutalist Poster // Editorial",
-    year: "2025",
-    img: "/about_graphic.png"
-  }
-];
 
 /**
  * Gallery component handles the Horizontal Scroll Showcase.
@@ -46,6 +16,7 @@ const PROJECTS = [
  * Replaces standard project card images with dynamic WebGLImage shader displacement wave hover effects.
  */
 export default function Gallery() {
+  const navigate = useNavigate();
   const containerRef = useRef(null);
   const horizontalSectionRef = useRef(null);
   const trackRef = useRef(null);
@@ -109,6 +80,7 @@ export default function Gallery() {
             {PROJECTS.map((project) => (
               <div
                 key={project.num}
+                onClick={() => navigate(`/project/${project.id}`)}
                 className="project-card group relative w-[320px] sm:w-[450px] aspect-[3/4] flex-shrink-0 bg-tone-200 border border-tone-100/10 shadow-lg flex flex-col justify-end overflow-hidden cursor-pointer"
               >
                 {/* Vignette Overlay */}

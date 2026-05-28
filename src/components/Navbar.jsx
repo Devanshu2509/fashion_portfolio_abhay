@@ -85,7 +85,7 @@ export default function Navbar() {
                   isActive(item.path) ? 'text-accent' : 'text-tone-100 hover:text-accent'
                 }`}
               >
-                <ScrambleText text={item.label} hoverable={true} className="inline-block" />
+                <ScrambleText text={item.label} hoverable={false} className="inline-block" />
                 <ArrowUpRight className={`ml-3 transition-opacity duration-300 text-accent self-center ${
                   isActive(item.path) ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
                 }`} size={32} />

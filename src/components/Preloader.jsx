@@ -10,9 +10,6 @@ export default function Preloader({ onReady, onComplete }) {
     // Prevent scrolling on body while preloader is active
     document.body.style.overflow = 'hidden';
 
-    // Simulate loading progress
-    let currentProgress = 0;
-    
     // Fast counter animation using GSAP dummy object
     const dummy = { value: 0 };
     const tl = gsap.timeline();

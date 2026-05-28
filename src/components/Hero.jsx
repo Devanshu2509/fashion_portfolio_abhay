@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import gsap from 'gsap';
 import { useGSAP } from '@gsap/react';
-import { Link } from 'react-router-dom';
 import ScrambleText from './ScrambleText';
 import WebGLImage from './WebGLImage';
 
@@ -80,7 +79,7 @@ export default function Hero() {
       <div className="h-20 md:h-24"></div>
 
       {/* Available for work animated badge */}
-      <div className="absolute bottom-24 right-6 md:bottom-8 md:right-8 z-30 cursor-pointer">
+      {/* <div className="absolute bottom-24 right-6 md:bottom-8 md:right-8 z-30 cursor-pointer">
         <Link to="/contact" className="relative flex items-center justify-center w-28 h-28 hover:scale-105 transition-transform duration-300">
           <div className="absolute inset-0 bg-accent rounded-full opacity-90 shadow-2xl"></div>
           <div className="absolute w-full h-full animate-spin-slow">
@@ -95,7 +94,7 @@ export default function Hero() {
           </div>
           <div className="w-3 h-3 rounded-full bg-white animate-pulse"></div>
         </Link>
-      </div>
+      </div> */}
 
       {/* Main Hero Content - Immersive Layout */}
       <div className="relative flex-1 w-full flex flex-col justify-center items-center z-10">

@@ -170,8 +170,8 @@ export default function Contact() {
         </div>
         <div className="flex space-x-2">
           <span>DEVELOPED BY</span>
-          <a href="#" className="font-bold text-tone-100 hover:text-accent transition-colors">
-            Devanshu
+          <a href="https://github.com/Devanshu2509" className="font-bold text-tone-100 hover:text-accent transition-colors">
+            DEVANSHU SHARMA
           </a>
         </div>
       </div>

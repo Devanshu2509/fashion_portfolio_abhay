@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import SmoothScroll from './components/SmoothScroll'
 import PageTransition from './components/PageTransition'
@@ -8,19 +8,16 @@ import Home from './pages/Home'
 import Work from './pages/Work'
 import Culture from './pages/Culture'
 import ContactPage from './pages/ContactPage'
+import ProjectDetail from './pages/ProjectDetail'
 
 function App() {
-  const [appReady, setAppReady] = useState(false);
+  const [hasSeenPreloader, setHasSeenPreloader] = useState(() => {
+    return localStorage.getItem('preloaderSeen') === 'true';
+  });
+  const [appReady, setAppReady] = useState(() => {
+    return localStorage.getItem('preloaderSeen') === 'true';
+  });
   const [preloaderDone, setPreloaderDone] = useState(false);
-  const [hasSeenPreloader, setHasSeenPreloader] = useState(false);
-  // Load flag from localStorage on mount
-  useEffect(() => {
-    const seen = localStorage.getItem('preloaderSeen');
-    if (seen) {
-      setHasSeenPreloader(true);
-      setAppReady(true);
-    }
-  }, []);
 
   return (
     <BrowserRouter>
@@ -54,6 +51,7 @@ function App() {
                 <Route path="/work" element={<Work />} />
                 <Route path="/culture" element={<Culture />} />
                 <Route path="/contact" element={<ContactPage />} />
+                <Route path="/project/:id" element={<ProjectDetail />} />
               </Routes>
             </PageTransition>
           </>
